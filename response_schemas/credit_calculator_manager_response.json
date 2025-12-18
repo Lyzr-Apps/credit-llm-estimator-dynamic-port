@@ -1,0 +1,201 @@
+{
+  "agent_name": "Credit Calculator Manager",
+  "agent_id": "6944786c8c35493b7de6e144",
+  "agent_purpose": "Coordinates architecture design and cost calculation, returning unified response with architecture summary and itemized costs",
+  "description": "Manager agent that orchestrates the credit calculation workflow",
+  "response_schema": {
+    "architecture_summary": {
+      "agent_count": "number",
+      "kb_count": "number",
+      "tools_count": "number",
+      "rai_components": [
+        "string"
+      ]
+    },
+    "agent_architecture": {
+      "description": "string",
+      "flow": [
+        "string"
+      ]
+    },
+    "itemized_costs": {
+      "model_inference": {
+        "total_queries_monthly": "number",
+        "tokens_per_query": {
+          "input": "number",
+          "output": "number"
+        },
+        "total_input_tokens": "number",
+        "total_output_tokens": "number",
+        "credit_cost_per_1k_input": "number",
+        "credit_cost_per_1k_output": "number",
+        "input_token_credits": "number",
+        "output_token_credits": "number",
+        "subtotal": "number"
+      },
+      "search_plugin": {
+        "monthly_calls": "number",
+        "credit_cost_per_call": "number",
+        "subtotal": "number"
+      },
+      "email_integration": {
+        "monthly_emails": "number",
+        "credit_cost_per_email": "number",
+        "subtotal": "number"
+      },
+      "agent_orchestration": {
+        "agent_count": "number",
+        "base_credit_per_agent_per_month": "number",
+        "subtotal": "number"
+      },
+      "knowledge_base": {
+        "kb_size": "string",
+        "credit_cost_per_month": "number",
+        "subtotal": "number"
+      }
+    },
+    "total_monthly_estimate": "number",
+    "assumptions": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "architecture_summary": {
+      "agent_count": 1,
+      "kb_count": 1,
+      "tools_count": 2,
+      "rai_components": [
+        "Search Plugin/Tool",
+        "Email Integration"
+      ]
+    },
+    "agent_architecture": {
+      "description": "A single autonomous customer support chatbot agent integrates with a company knowledge base (KB) via a search tool/plugin to retrieve documentation answers. After session completion, the agent sends personalized email follow-ups by connecting to an email service (e.g., SMTP/API). The workflow is: user initiates session \u2192 agent processes up to 5 search-based queries per session \u2192 agent fetches/supports KB responses via the search tool \u2192 after session, email integration sends follow-up with session summary or next steps.",
+      "flow": [
+        "User initiates chat session",
+        "Agent receives and processes up to 5 queries per session",
+        "For each query, agent uses search tool to access company documentation KB",
+        "Agent formulates response using GPT-5-Mini model (500 input, 1000 output tokens/query)",
+        "Agent converses interactively during session",
+        "Upon session completion, agent triggers email tool to send session summary/follow-up to user"
+      ]
+    },
+    "itemized_costs": {
+      "model_inference": {
+        "total_queries_monthly": 10000,
+        "tokens_per_query": {
+          "input": 500,
+          "output": 1000
+        },
+        "total_input_tokens": 5000000,
+        "total_output_tokens": 10000000,
+        "credit_cost_per_1k_input": 0.6,
+        "credit_cost_per_1k_output": 1.2,
+        "input_token_credits": 3000,
+        "output_token_credits": 12000,
+        "subtotal": 15000
+      },
+      "search_plugin": {
+        "monthly_calls": 10000,
+        "credit_cost_per_call": 0.05,
+        "subtotal": 500
+      },
+      "email_integration": {
+        "monthly_emails": 2000,
+        "credit_cost_per_email": 0.2,
+        "subtotal": 400
+      },
+      "agent_orchestration": {
+        "agent_count": 1,
+        "base_credit_per_agent_per_month": 100,
+        "subtotal": 100
+      },
+      "knowledge_base": {
+        "kb_size": "medium (up to 100k docs)",
+        "credit_cost_per_month": 200,
+        "subtotal": 200
+      }
+    },
+    "total_monthly_estimate": 16200,
+    "assumptions": [
+      "Each customer support session involves 5 distinct queries (searches/responses).",
+      "Each query to GPT-5-Mini consumes 500 input and 1000 output tokens.",
+      "The customer KB is considered 'medium' (~100k docs); actual cost may vary if larger/smaller.",
+      "Search plugin/tool is used for each user query within a session.",
+      "Email integration triggers one follow-up email at session end (not per query).",
+      "Credit costs per unit are as per typical, current reference pricing; actual costs may vary.",
+      "Agent orchestration includes basic reporting and session management."
+    ]
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "architecture_summary": {
+      "agent_count": 1,
+      "kb_count": 1,
+      "tools_count": 2,
+      "rai_components": [
+        "Search Plugin/Tool",
+        "Email Integration"
+      ]
+    },
+    "agent_architecture": {
+      "description": "A single autonomous customer support chatbot agent integrates with a company knowledge base (KB) via a search tool/plugin to retrieve documentation answers. After session completion, the agent sends personalized email follow-ups by connecting to an email service (e.g., SMTP/API). The workflow is: user initiates session \u2192 agent processes up to 5 search-based queries per session \u2192 agent fetches/supports KB responses via the search tool \u2192 after session, email integration sends follow-up with session summary or next steps.",
+      "flow": [
+        "User initiates chat session",
+        "Agent receives and processes up to 5 queries per session",
+        "For each query, agent uses search tool to access company documentation KB",
+        "Agent formulates response using GPT-5-Mini model (500 input, 1000 output tokens/query)",
+        "Agent converses interactively during session",
+        "Upon session completion, agent triggers email tool to send session summary/follow-up to user"
+      ]
+    },
+    "itemized_costs": {
+      "model_inference": {
+        "total_queries_monthly": 10000,
+        "tokens_per_query": {
+          "input": 500,
+          "output": 1000
+        },
+        "total_input_tokens": 5000000,
+        "total_output_tokens": 10000000,
+        "credit_cost_per_1k_input": 0.6,
+        "credit_cost_per_1k_output": 1.2,
+        "input_token_credits": 3000,
+        "output_token_credits": 12000,
+        "subtotal": 15000
+      },
+      "search_plugin": {
+        "monthly_calls": 10000,
+        "credit_cost_per_call": 0.05,
+        "subtotal": 500
+      },
+      "email_integration": {
+        "monthly_emails": 2000,
+        "credit_cost_per_email": 0.2,
+        "subtotal": 400
+      },
+      "agent_orchestration": {
+        "agent_count": 1,
+        "base_credit_per_agent_per_month": 100,
+        "subtotal": 100
+      },
+      "knowledge_base": {
+        "kb_size": "medium (up to 100k docs)",
+        "credit_cost_per_month": 200,
+        "subtotal": 200
+      }
+    },
+    "total_monthly_estimate": 16200,
+    "assumptions": [
+      "Each customer support session involves 5 distinct queries (searches/responses).",
+      "Each query to GPT-5-Mini consumes 500 input and 1000 output tokens.",
+      "The customer KB is considered 'medium' (~100k docs); actual cost may vary if larger/smaller.",
+      "Search plugin/tool is used for each user query within a session.",
+      "Email integration triggers one follow-up email at session end (not per query).",
+      "Credit costs per unit are as per typical, current reference pricing; actual costs may vary.",
+      "Agent orchestration includes basic reporting and session management."
+    ]
+  },
+  "test_timestamp": "2025-12-18T21:56:25.651196",
+  "test_passed": false
+}

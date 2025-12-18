@@ -1,0 +1,76 @@
+{
+  "agent_name": "Architecture Designer Agent",
+  "agent_id": "6944786d78787390cded7520",
+  "test_message": "Design the optimal architecture for an AI customer support chatbot that can search through company documentation and send follow-up emails to customers.",
+  "expected_purpose": "Analyzes problem statements and designs optimal Lyzr platform architecture",
+  "timestamp": "2025-12-18T21:56:34.874469",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "Agent_Architecture": {
+      "number_of_agents": 3,
+      "agents": [
+        {
+          "name": "Manager Agent",
+          "role": "Primary orchestrator that receives user queries, delegates tasks to Documentation Search Agent and Email Agent, integrates responses, and ensures smooth conversation flow.",
+          "recommended_model": "gpt-4-turbo",
+          "temperature": 0.3
+        },
+        {
+          "name": "Documentation Search Agent",
+          "role": "Handles semantic retrieval and question-answering from company documentation, ensuring accurate and relevant responses to customer queries.",
+          "recommended_model": "gpt-4-turbo",
+          "temperature": 0.2
+        },
+        {
+          "name": "Email Agent",
+          "role": "Composes and sends follow-up emails, personalizing content and handling customer-related email workflows.",
+          "recommended_model": "gpt-3.5-turbo",
+          "temperature": 0.5
+        }
+      ]
+    },
+    "Knowledge_Bases": {
+      "required": true,
+      "type": "Company documentation (FAQs, guides, policies, troubleshooting docs)",
+      "estimated_kb_size": "medium (1000-5000 docs)"
+    },
+    "Tools_Integrations": {
+      "email_integration": true,
+      "slack_integration": false,
+      "google_sheets_calendar_apis": "optional, depends on additional workflow requirements",
+      "web_search_or_custom_tools": false
+    },
+    "RAI_Components": {
+      "rai_needed": true,
+      "real_time_data_retrieval": false
+    },
+    "Usage_Patterns": {
+      "estimated_monthly_sessions": 5000,
+      "queries_per_session": 3,
+      "average_input_tokens_per_query": 120,
+      "average_output_tokens_per_response": 250
+    },
+    "Recommendations": {
+      "architecture_diagram": "Customer \u2192 Manager Agent \u2192 [Documentation Search Agent, Email Agent]",
+      "reasoning": [
+        "A Manager Agent is used to orchestrate between different specialized sub-agents, providing modularity and ease of scaling.",
+        "A dedicated Documentation Search Agent ensures high-accuracy retrieval from a medium-sized knowledge base, improving support accuracy.",
+        "An Email Agent encapsulates all outbound communication, enabling email workflow automation and future extensibility.",
+        "API integrations for email are essential given the follow-up requirement; others are optional depending on further use cases.",
+        "Temperature settings are tuned for factual responses and moderate creativity in email drafting.",
+        "The system is designed for expandability (e.g., adding chat/live agent handover or analytics sub-agents)."
+      ],
+      "scaling_considerations": [
+        "Containerized deployment for each agent to allow independent scaling based on load (Documentation Search Agent may need more resources as KB grows).",
+        "Sharding the knowledge base or using vector DB solutions if document volume increases.",
+        "Separation of concerns ensures prompt maintenance, model fine-tuning, and secure integration with company data and email providers."
+      ]
+    }
+  },
+  "raw_response": "{\n  \"Agent_Architecture\": {\n    \"number_of_agents\": 3,\n    \"agents\": [\n      {\n        \"name\": \"Manager Agent\",\n        \"role\": \"Primary orchestrator that receives user queries, delegates tasks to Documentation Search Agent and Email Agent, integrates responses, and ensures smooth conversation flow.\",\n        \"recommended_model\": \"gpt-4-turbo\",\n        \"temperature\": 0.3\n      },\n      {\n        \"name\": \"Documentation Search Agent\",\n        \"role\": \"Handles semantic retrieval and question-answering from company documentation, ensuring accurate and relevant responses to customer queries.\",\n        \"recommended_model\": \"gpt-4-turbo\",\n        \"temperature\": 0.2\n      },\n      {\n        \"name\": \"Email Agent\",\n        \"role\": \"Composes and sends follow-up emails, personalizing content and handling customer-related email workflows.\",\n        \"recommended_model\": \"gpt-3.5-turbo\",\n        \"temperature\": 0.5\n      }\n    ]\n  },\n  \"Knowledge_Bases\": {\n    \"required\": true,\n    \"type\": \"Company documentation (FAQs, guides, policies, troubleshooting docs)\",\n    \"estimated_kb_size\": \"medium (1000-5000 docs)\"\n  },\n  \"Tools_Integrations\": {\n    \"email_integration\": true,\n    \"slack_integration\": false,\n    \"google_sheets_calendar_apis\": \"optional, depends on additional workflow requirements\",\n    \"web_search_or_custom_tools\": false\n  },\n  \"RAI_Components\": {\n    \"rai_needed\": true,\n    \"real_time_data_retrieval\": false\n  },\n  \"Usage_Patterns\": {\n    \"estimated_monthly_sessions\": 5000,\n    \"queries_per_session\": 3,\n    \"average_input_tokens_per_query\": 120,\n    \"average_output_tokens_per_response\": 250\n  },\n  \"Recommendations\": {\n    \"architecture_diagram\": \"Customer \u2192 Manager Agent \u2192 [Documentation Search Agent, Email Agent]\",\n    \"reasoning\": [\n      \"A Manager Agent is used to orchestrate between different specialized sub-agents, providing modularity and ease of scaling.\",\n      \"A dedicated Documentation Search Agent ensures high-accuracy retrieval from a medium-sized knowledge base, improving support accuracy.\",\n      \"An Email Agent encapsulates all outbound communication, enabling email workflow automation and future extensibility.\",\n      \"API integrations for email are essential given the follow-up requirement; others are optional depending on further use cases.\",\n      \"Temperature settings are tuned for factual responses and moderate creativity in email drafting.\",\n      \"The system is designed for expandability (e.g., adding chat/live agent handover or analytics sub-agents).\"\n    ],\n    \"scaling_considerations\": [\n      \"Containerized deployment for each agent to allow independent scaling based on load (Documentation Search Agent may need more resources as KB grows).\",\n      \"Sharding the knowledge base or using vector DB solutions if document volume increases.\",\n      \"Separation of concerns ensures prompt maintenance, model fine-tuning, and secure integration with company data and email providers.\"\n    ]\n  }\n}"
+}

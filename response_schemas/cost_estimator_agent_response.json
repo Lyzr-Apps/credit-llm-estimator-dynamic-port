@@ -1,0 +1,155 @@
+{
+  "agent_name": "Cost Estimator Agent",
+  "agent_id": "6944786dd9c1eef9bdbd31d2",
+  "agent_purpose": "Calculates itemized credit costs based on architecture and usage parameters",
+  "description": "Pricing expert that computes detailed cost breakdowns",
+  "response_schema": {
+    "itemized_costs": [
+      {
+        "category": "string",
+        "item": "string",
+        "quantity": "number",
+        "rate": "number",
+        "subtotal": "number"
+      }
+    ],
+    "creation_total": "number",
+    "monthly_total": "number",
+    "total_monthly_estimate": "number",
+    "annual_estimate": "number",
+    "cost_drivers": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "itemized_costs": [
+      {
+        "category": "creation",
+        "item": "Agent Creation",
+        "quantity": 2,
+        "rate": 0.05,
+        "subtotal": 0.1
+      },
+      {
+        "category": "creation",
+        "item": "KB Creation",
+        "quantity": 1,
+        "rate": 1.0,
+        "subtotal": 1.0
+      },
+      {
+        "category": "creation",
+        "item": "Tool Creation (Email)",
+        "quantity": 1,
+        "rate": 0.1,
+        "subtotal": 0.1
+      },
+      {
+        "category": "usage",
+        "item": "Session Usage",
+        "quantity": 2000,
+        "rate": 0.05,
+        "subtotal": 100.0
+      },
+      {
+        "category": "usage",
+        "item": "Memory (Context Retention)",
+        "quantity": 2000,
+        "rate": 0.005,
+        "subtotal": 10.0
+      },
+      {
+        "category": "token",
+        "item": "Input Tokens (GPT-5-Mini)",
+        "quantity": 50000,
+        "rate": 0.1,
+        "rate_per": 1000,
+        "subtotal": 5.0
+      },
+      {
+        "category": "token",
+        "item": "Output Tokens (GPT-5-Mini)",
+        "quantity": 100000,
+        "rate": 0.2,
+        "rate_per": 1000,
+        "subtotal": 20.0
+      }
+    ],
+    "creation_total": 1.2,
+    "monthly_total": 135.0,
+    "total_monthly_estimate": 135.1,
+    "annual_estimate": 1621.2,
+    "cost_drivers": [
+      "Session Usage",
+      "Memory (Context Retention)",
+      "Token Output (GPT-5-Mini)"
+    ]
+  },
+  "is_actual_tested": true,
+  "actual_test_response": {
+    "itemized_costs": [
+      {
+        "category": "creation",
+        "item": "Agent Creation",
+        "quantity": 2,
+        "rate": 0.05,
+        "subtotal": 0.1
+      },
+      {
+        "category": "creation",
+        "item": "KB Creation",
+        "quantity": 1,
+        "rate": 1.0,
+        "subtotal": 1.0
+      },
+      {
+        "category": "creation",
+        "item": "Tool Creation (Email)",
+        "quantity": 1,
+        "rate": 0.1,
+        "subtotal": 0.1
+      },
+      {
+        "category": "usage",
+        "item": "Session Usage",
+        "quantity": 2000,
+        "rate": 0.05,
+        "subtotal": 100.0
+      },
+      {
+        "category": "usage",
+        "item": "Memory (Context Retention)",
+        "quantity": 2000,
+        "rate": 0.005,
+        "subtotal": 10.0
+      },
+      {
+        "category": "token",
+        "item": "Input Tokens (GPT-5-Mini)",
+        "quantity": 50000,
+        "rate": 0.1,
+        "rate_per": 1000,
+        "subtotal": 5.0
+      },
+      {
+        "category": "token",
+        "item": "Output Tokens (GPT-5-Mini)",
+        "quantity": 100000,
+        "rate": 0.2,
+        "rate_per": 1000,
+        "subtotal": 20.0
+      }
+    ],
+    "creation_total": 1.2,
+    "monthly_total": 135.0,
+    "total_monthly_estimate": 135.1,
+    "annual_estimate": 1621.2,
+    "cost_drivers": [
+      "Session Usage",
+      "Memory (Context Retention)",
+      "Token Output (GPT-5-Mini)"
+    ]
+  },
+  "test_timestamp": "2025-12-18T21:56:46.187822",
+  "test_passed": false
+}

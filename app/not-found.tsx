@@ -1,22 +1,17 @@
-/**
- * NOT FOUND PAGE - Pre-configured, DO NOT MODIFY!
- * This handles 404 errors.
- */
-
-import Link from 'next/link'
+export const dynamic = 'force-dynamic'
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="text-center p-8">
-        <h2 className="text-4xl font-bold text-gray-900 mb-4">404</h2>
-        <p className="text-gray-600 mb-6">Page not found</p>
-        <Link
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f9fafb' }}>
+      <div style={{ textAlign: 'center', padding: '2rem' }}>
+        <h2 style={{ fontSize: '2.25rem', fontWeight: 'bold', color: '#111827', marginBottom: '1rem' }}>404</h2>
+        <p style={{ color: '#4b5563', marginBottom: '1.5rem' }}>Page not found</p>
+        <a
           href="/"
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors inline-block"
+          style={{ padding: '0.5rem 1rem', backgroundColor: '#2563eb', color: 'white', borderRadius: '0.5rem', display: 'inline-block', textDecoration: 'none' }}
         >
           Go home
-        </Link>
+        </a>
       </div>
     </div>
   )

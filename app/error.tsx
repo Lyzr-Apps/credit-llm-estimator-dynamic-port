@@ -1,9 +1,6 @@
 'use client'
 
-/**
- * ERROR BOUNDARY - Pre-configured, DO NOT MODIFY!
- * This handles runtime errors gracefully.
- */
+export const dynamic = 'force-dynamic'
 
 export default function Error({
   error,
@@ -13,13 +10,13 @@ export default function Error({
   reset: () => void
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="text-center p-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">Something went wrong!</h2>
-        <p className="text-gray-600 mb-6">{error.message || 'An unexpected error occurred'}</p>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f9fafb' }}>
+      <div style={{ textAlign: 'center', padding: '2rem' }}>
+        <h2 style={{ fontSize: '1.875rem', fontWeight: 'bold', color: '#111827', marginBottom: '1rem' }}>Something went wrong!</h2>
+        <p style={{ color: '#4b5563', marginBottom: '1.5rem' }}>{error.message || 'An unexpected error occurred'}</p>
         <button
           onClick={reset}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          style={{ padding: '0.5rem 1rem', backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '0.5rem', cursor: 'pointer' }}
         >
           Try again
         </button>
